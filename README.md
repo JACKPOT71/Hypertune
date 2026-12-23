@@ -2,7 +2,7 @@
 
 # ZENIT HYPERTUNE
 
-**Jackpot's Hardware Register Engine — Hypertune Premium Edition**
+**Jackpot's Hardware Register Engine - Hypertune Premium Edition**
 
 *Full-stack Windows performance engineering for competitive gaming.*
 
