@@ -1,0 +1,13 @@
+{
+    "_comment": "Signed list. Do not edit by hand.",
+    "stand": "2026-12-26",
+    "nr": 2,
+    "alle_bis_tag": 0,
+    "serial_fp": [
+        {
+            "fp": "812a2816d93343fc",
+            "seit": "2026-12-26"
+        }
+    ],
+    "sig": "b761bbbd2e3bcd1c07bc7ca0c4c80aadd06e05a087a6dd0a3a68bd23dce00a94bb8ba560ce5a31aa5f702747bb5f47d34756d4fdbfabee7079fa4db840537b08"
+}
