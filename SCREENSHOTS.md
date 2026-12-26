@@ -1,41 +1,39 @@
 # 📸 Screenshots
 
-Every image is a real window of Hypertune v8.6.74, captured on a 1920×1080 desktop in the new UI-v2. Click one to view it full size.
+All images show Hypertune v8.9.0. Click one to view it full size.
 
-Source for all 11 shots: green UI run `ae37ad778c67` from 23.11.2026 (12 pages visited, 8/8 steps, 28 profiles). The gallery shows 11 pages of the new UI.
+The five theme images show the start page with an auto profile, rendered from the v8.9.0 interface. The other pages were captured from the running v8.9.0 build on the tuning machine, in the Goldglas theme.
 
-## Overview
-
-| | |
-|---|---|
-| ![Overview](screenshots/01_overview_v874.png)<br>*Choose game and wish profile, then arm or launch — one state per game* | ![Tuning](screenshots/02_tuning_v874.png)<br>*Every step explains itself; steps that do not fit this machine stay visible but off* |
-
-## Profiles and security
+## Five themes
 
 | | |
 |---|---|
-| ![Profiles](screenshots/03_profiles_v874.png)<br>*Saved profiles match what was applied, including the network choices* | ![Security](screenshots/04_security_v874.png)<br>*Snapshots before every write, one click back* |
+| ![Platin](screenshots/01_theme_platinum_v890.png)<br>*Platin — the default: cool metal on black* | ![Neonnacht](screenshots/02_theme_neon_night_v890.png)<br>*Neonnacht — violet neon, three game tiles in a row* |
+| ![Farbglas](screenshots/03_theme_coloured_glass_v890.png)<br>*Farbglas — coloured glass from blue to violet* | ![Goldglas](screenshots/04_theme_gold_glass_v890.png)<br>*Goldglas — gold on dark glass* |
+| ![Abendrot](screenshots/05_theme_sunset_v890.png)<br>*Abendrot — a warm sunset with its own layout* | |
 
-## Performance and network
-
-| | |
-|---|---|
-| ![Performance](screenshots/05_performance_v874.png)<br>*Power plan, frame cap and NVIDIA profile on purpose, everything else untouched* | ![Network](screenshots/06_network_v874.png)<br>*Adapter profile with read-back; congestion provider in plain words* |
-
-## Driver and games
+## Tuning
 
 | | |
 |---|---|
-| ![Driver](screenshots/07_driver_v874.png)<br>*Driver service repair, cleanup and runtime maintenance* | ![Games](screenshots/08_games_v874.png)<br>*Games as executable, launcher URI or shortcut — remembered across reboots* |
+| ![CPU and PCIe](screenshots/06_cpu_pcie_v890.png)<br>*Every step shows the state read back from the machine; what does not fit is listed separately* | ![Graphics card](screenshots/07_graphics_card_v890.png)<br>*GPU clocks, performance state and the NVIDIA switches in one place* |
+| ![Performance](screenshots/08_performance_v890.png)<br>*Power plan, NVIDIA profile and boot timers on purpose, everything else untouched* | ![Threads](screenshots/09_threads_v890.png)<br>*A saved rule set per game; every change is journaled and can be undone* |
 
-## Tuning helpers
-
-| | |
-|---|---|
-| ![Thread Tuner](screenshots/09_thread_tuner_v874.png)<br>*A saved rule set per game, applied when the game takes focus* | ![NetBench](screenshots/10_netbench_v874.png)<br>*Latency measurement with honest reporting* |
-
-## BIOS
+## Game and measurement
 
 | | |
 |---|---|
-| ![BIOS](screenshots/11_bios_v874.png)<br>*BIOS import and export with a readable way back* | |
+| ![Automatic](screenshots/10_automatic_v890.png)<br>*Your own games by program, file or start link* | ![Measure](screenshots/11_measure_v890.png)<br>*Before and after in the game: average FPS, 1% low and stutters* |
+
+## Network
+
+| | |
+|---|---|
+| ![Network actions](screenshots/12_network_v890.png)<br>*Preview, apply, check and restore the network optimization* | ![NetBench](screenshots/13_netbench_v890.png)<br>*Latency, jitter and loss with honest reporting* |
+
+## System and safety
+
+| | |
+|---|---|
+| ![Drivers](screenshots/14_drivers_v890.png)<br>*Driver service, cleaning and one-time Safe Mode* | ![Security](screenshots/15_security_v890.png)<br>*One click takes back everything changed since the start* |
+| ![Undo](screenshots/16_undo_v890.png)<br>*Every run in the chronicle, with the steps you can undo one by one* | |
