@@ -20,7 +20,7 @@
 [**Report a bug**](https://github.com/JACKPOT71/Hypertune/issues/new) ·
 [**Changelog**](CHANGELOG.md)
 
-`v8.6.74` · Windows 10 / 11 · x64 · Installer & Auto-Update
+`v8.9.0` · Windows 10 / 11 · x64 · Installer & Auto-Update
 
 </div>
 
@@ -41,8 +41,8 @@ Nothing here is a "tweak list". It is an engine: scan → decide → apply → v
 
 ## Highlights
 
-### One-switch gaming readiness
-A single rocker applies the full chain: boot-level hardware configuration, per-core CPU delivery steering, network stack hardening and GPU clock management. Close the app, start the game. The boot task keeps the hardware layer alive across reboots.
+### One-click gaming readiness
+**Apply** sets the whole profile: hardware configuration, CPU delivery steering, network stack and graphics settings. The startup chain, which you create once under **System → Autostart**, applies the active profile again at each Windows sign-in.
 
 ### Game Launch — the command center
 One card, one goal: **APPLY EVERYTHING** runs the complete session in a single pass — network profile, thread tuning, power plan, GPU lock, game mode — re-verifies the hardware layer, then launches the game. A readiness checklist shows the true, freshly verified state of every component before launch: PCIe registers, USB interrupt affinity, frame limiter, boot task, GPU watchdog. Green only appears where something was actually checked.
@@ -100,11 +100,137 @@ A read-only view shows what is actually active after every reboot: USB state, U0
 - GPU module: clock pinning via the official driver interface, NVIDIA control panel restoration, driver hygiene helpers
 
 ### Interface
+- **Five themes** — switch the whole look with one button; the choice is remembered
 - **Seven languages** (English, German, French, Spanish, Italian, Russian, Chinese) — switching refreshes every page together and keeps the window where it was
 - A single color language across the dashboard: red is reserved for errors and NOT-GO verdicts
 - Game artwork ships with the installer; add your own per game by dropping in a JPG
 
 ---
+
+## Release Notes v8.9.0
+
+### Five themes and a new start page
+
+- **Pick the look you like.** The new Theme button at the bottom left offers five looks: a cool platinum, a neon night, coloured glass, gold on dark glass and a warm sunset. Platinum is the new default. The choice applies at once and is kept for the next start.
+- **The start page is built around your game.** Choose Fortnite, Valorant or Roblox and the large card shows that game, its state and its start button.
+- **What counts while you play is in one place.** The new "While playing" card shows the frame limit of the chosen game and the priority setting next to each other.
+
+### The installer brings the companion programs
+
+- **Tick what you want.** A new page lists the programs Hypertune works with: Npcap, Wireshark, RTSS, the Visual C++ runtimes, the NVIDIA Control Panel and CapFrameX. Choose the recommended set, everything or nothing.
+- **Downloaded only when you ask.** Programs you leave unticked are not downloaded, and the downloaded installers are checked against a fixed checksum before they start; the NVIDIA Control Panel comes from the Microsoft Store. Updates from inside the app run without this page and download none of these programs.
+- **Seven languages from the first window.** The setup now speaks the same seven languages as Hypertune, including Chinese.
+
+### Measure what steals your frames
+
+- **The Preemptor card shows which threads take the core from the game.** Open Measure, start the game, and watch which Windows or background threads make a ready game thread wait. It reads only — nothing on the machine is changed.
+- **One click calms the worst offenders while you play.** With a licence, the Preemptor quiets the background threads it found during a running match, and every change keeps a written way back.
+- **It reads, it does not guess.** The measurement runs its own trace and needs admin rights, but no driver and no access to game memory.
+
+### Your profile keeps every change you make
+
+- **Saving is the same on every card.** Each card now shows and saves the exact same state, so a value you changed on one page is the value the profile keeps.
+- **Nothing is overwritten by surprise.** Writing over a profile asks once, in plain words, and the old state stays as an earlier version you can restore.
+- **Network choices travel with the profile.** Each network value you set lands in the saved profile, and the export names where your machine differs from the driver's default.
+
+### One auto profile, built for your PC
+
+- **No more ready-made profiles from another machine.** Hypertune reads your hardware and creates one auto profile with every tweak that fits it. The setup assistant and the button on the start page now build the same profile.
+- **Only what your hardware has.** Steps for another processor, graphics card or network adapter are left out. Choices that need your own decision, such as a fixed GPU clock, stay off and are ready to switch on.
+- **Your saved profiles stay as they are.** The former sample profiles are removed from the program folder.
+- **A calmer power plan where it matters.** Laptops, Intel processors and AMD processors with two core groups get a plan that leaves the processor to Windows.
+- **Untested network cards ask first.** Hypertune changes hidden driver values on an untested Realtek card only after you agree.
+- **The game list shows games.** Old profile names no longer appear under your own game paths.
+
+- **This build is unsigned, and it says so.** Windows will show "Unknown publisher" on first run; that is expected for this release. The release page names the SHA-256 and ships `SMARTSCREEN.md` with the two clicks it takes.
+- **Download:** [Hypertune on GitHub](https://github.com/JACKPOT71/Hypertune). The setup and its SHA-256 appear on the release page for v8.9.0.
+
+## Release Notes v8.7.0
+
+### One app for Fortnite, Valorant and Roblox
+
+- **Each game gets its own card.** The dashboard shows one state per game: switch it on, then start the game. Nothing changes in the background without the switch.
+- **Games that need protection stay protected.** Game Mode and the graphics extras stay off where they do not belong, and Valorant and Roblox never receive Fortnite graphics or a shared cleanup.
+- **Saved profiles keep working.** A saved wish profile loads back exactly the view it was saved with, including the network choices that belong to it.
+
+### The tuning page explains itself
+
+- **Every step says what it does.** Each step on the tuning page carries a short sentence about what it does and when it applies. Steps that do not fit this machine stay visible but switched off.
+- **Steps this machine cannot take stay out of the profile.** A step this machine cannot perform is not written into the saved wish profile, so the next profile cannot promise something the machine refused.
+- **Profiles still travel.** Every setting set is a file: export, share and import keep working, with a verified return point written before anything is changed.
+
+- **This build is unsigned, and it says so.** Windows will show "Unknown publisher" on first run; that is expected for this release. The release page names the SHA-256 and ships `SMARTSCREEN.md` with the two clicks it takes.
+- **Download:** [Hypertune on GitHub](https://github.com/JACKPOT71/Hypertune). The setup and its SHA-256 appear on the release page for v8.7.0.
+
+## Release Notes v8.6.77
+
+### A profile states the whole state
+
+- **Every profile starts from the driver's own defaults.** Applying a profile used to change only the values it named; whatever an earlier run had left behind stayed, so the same profile could produce two different machines. A profile now names what it wants and returns everything else in that area to what the driver itself would do.
+- **The way back knows about the values it cleared.** The return point is written before the first setting is touched, so a restore also brings back what the profile had to remove.
+- **One page still changes one page.** Only a full profile claims the whole area; the button on a single page continues to change exactly that page's values.
+
+### One place decides each setting
+
+- **The preset no longer overwrites the profile.** The tuning preset and the network profile both had a say over the same adapter settings, so whichever ran last won - a preset could ask for the opposite of the profile saved right next to it. Those settings now belong to the profile alone.
+- **The preset keeps what only it can do.** Its remaining steps - link behaviour, MTU, name resolution, device bindings and the latency task - are unchanged, and "driver defaults" still resets every value it reset before.
+
+### Ways back report what they really did
+
+- **A restore no longer fails on another step's notice.** The network card prints a payload notice before a restore runs; that line used to be read as the restore's own failure. The restore now reads only the part of the report that belongs to it, and the card shows what that step itself confirmed.
+- **A restore that has to name cores names them.** When a core could not be read back - or is still set after the restore - the message lists the affected cores instead of stopping on the way to that message.
+- **"Nothing to restore" stays a result.** A step that never wrote anything says so, returns no error and creates no second way back.
+
+### The power card reads the wake state of the machine
+
+- **The wake list is the current state, not the list of possibilities.** The power card used to read every device that could wake the PC; a finished run could therefore keep reporting wake devices although none of them had that right any more. It now reads what may wake the machine at this moment, and the empty answer is recognised as the goal.
+- **Unreadable stays unreadable.** If that state cannot be read, the card says so instead of claiming everything is fine.
+
+### Steps this machine cannot take stay out of the profile
+
+- **Skipped stays visible, but it does not travel.** A step this machine cannot perform remains visible in the status; it is no longer written into the saved wish profile, so the next profile cannot promise something the machine refused.
+
+- **This build is unsigned, and it says so.** Windows will show "Unknown publisher" on first run; that is expected for this release. The release page names the SHA-256 and ships `SMARTSCREEN.md` with the two clicks it takes.
+- **Download:** [Hypertune on GitHub](https://github.com/JACKPOT71/Hypertune). The setup and its SHA-256 appear on the release page for v8.6.77.
+
+## Release Notes v8.6.76
+
+### Power and USB now live in the wish profile
+
+- **"Turn device power saving off" and "Turn USB power saving off" are profile values now.** They are saved with the wish profile, come back when the profile is loaded, are included in Apply all, and sit in the same order as the other profile values - so the saved wish, the applied state and the reset path agree.
+- **Off is a real way back.** Switching either block off returns the state from before it was switched on, taken from the snapshot of that run, instead of only forgetting the click. Nothing is left half-on, and no second restore point is created.
+- **The status survives a language switch.** The line under each switch is read once from the machine and then remembered, so switching the language no longer calls every step "not applied".
+
+### One-Time Safe Mode
+
+- **Safe Mode starts exactly once and returns by itself.** Hypertune copies the current boot entry, arms the copy with a one-time boot order and leaves your normal entry untouched. The next start is Safe Mode; the start after that is normal again - without opening Hypertune and without a scheduled task.
+- **A used-up Safe Mode start is still recognised.** If Windows has already spent the one-time order, the app detects the safe-mode session without its marker file and keeps the way back findable.
+- **Nothing is removed while it is still needed.** The copy and the one-time order go away only after the original is reliably back in place, and a second Hypertune instance waits instead of working on the same boot store.
+- **A refusal is a stop, not a guess.** If the boot store cannot be read or written, nothing is changed and the card says so in plain words.
+
+### Three Fortnite graphics modes
+
+- **Three modes, one write: Lowest, Optimized or Epic.** The card offers the three modes; Apply (or Apply & launch Fortnite) writes the chosen one in a single pass. The status line then reads the file back and names the mode that really stands in it.
+- **Only the mode's own lines are touched.** BOM, line endings, comments and every line the mode does not name stay byte for byte. A value the mode needs but your file does not have is appended to its section (a whole missing section to the end of the file), and the card reports how many values it wrote.
+- **The frame cap is written in both places.** The engine section and the Fortnite section both carry a frame cap; both are written, otherwise an old 360 cap would survive a mode that says unlimited.
+- **The `.nip` is bound per mode, imported only with a wish profile.** The card remembers which `.nip` belongs to Lowest, Optimized and Epic - in its own file, not in the wish profile. The import happens only in the apply run: one run, one import, and only when your wish profile brings the same `.nip` or none. Two different ones: the app asks once instead of importing a second time.
+- **A way back that names what it cannot return.** Before the first write the file is saved as the original; the restore button writes back exactly the values that original carries. Keys this app added that the original does not know stay, and the status then says "mixed" instead of claiming the original.
+- **Fortnite running means no write.** Apply and the restore button both refuse while the game is open - Fortnite overwrites its own file on exit - and the card says why.
+
+- **This build is unsigned, and it says so.** Windows will show "Unknown publisher" on first run; that is expected for this release. The release page names the SHA-256 and ships `SMARTSCREEN.md` with the two clicks it takes.
+- **Download:** [Hypertune on GitHub](https://github.com/JACKPOT71/Hypertune). The setup and its SHA-256 appear on the release page for v8.6.76.
+
+## Release Notes v8.6.75
+
+### One save writes the whole wish profile
+
+- **"Save to wish profile" now writes every page, not just the tuning switches.** Power plan, graphics profile, frame cap and network values are collected from the page that owns each one and written in a single pass. Where two pages show the same value, the page you clicked on wins - so the frame cap can no longer be stored twice with different numbers.
+- **A choice you made yourself outlives the next sync.** Switching a profile block off, or picking the performance setting by hand, stays exactly as you left it; the live state no longer paints over it. The next profile sync clears that mark, so another game never inherits your choice.
+- **The graphics profile status sits where the profile is picked.** The line that names which profile is really in the driver now belongs to the page that selects it. A profile without one no longer keeps showing the previous profile's name.
+- **Cards and windows stay in step.** Game cards reload their own state, a start that lands in the middle of a click is picked up instead of lost, and a background job that ends between two checks is cleared instead of staying on screen.
+
+- **This build is unsigned, and it says so.** Windows will show "Unknown publisher" on first run; that is expected for this release. The release page names the SHA-256 and ships `SMARTSCREEN.md` with the two clicks it takes.
+- **Download:** [Hypertune on GitHub](https://github.com/JACKPOT71/Hypertune). The setup and its SHA-256 appear on the release page for v8.6.75.
 
 ## Release Notes v8.6.74
 
@@ -124,7 +250,7 @@ A read-only view shows what is actually active after every reboot: USB state, U0
 - **What you change on the network page is part of the profile.** Until now the profile only remembered which profile file it used. A value you changed yourself was written to the machine and forgotten by the next run, which put the file's old value back. Now your changed values are stored in the profile as your own set, applied on top of the file they belong to - in one pass, not two.
 - **Nothing is saved behind your back.** After a successful apply, Hypertune asks what should happen: take the values into the active profile, save them as a new profile, or decide later. "Later" leaves the file exactly as it was, and the network page keeps showing how many values are still open.
 - **The page says what is stored.** A status line names how many changed values the active profile carries and when it was last saved. If the chosen profile file does not know one of your values at all, a short note says so - the value is stored and applied anyway.
-- **Profiles and sessions on disk are protected.** Profile and session files are written in the protected profile format (HTP1); older plain-text files are still read and converted on the next save.
+- **Profiles and sessions on disk are protected.** Profile and session files are written in a protected format; older plain-text files are still read and converted on the next save.
 
 - **This build is unsigned, and it says so.** Windows will show "Unknown publisher" on first run; that is expected for this release. The release page names the SHA-256 and ships `SMARTSCREEN.md` with the two clicks it takes.
 - **Download:** [Hypertune on GitHub](https://github.com/JACKPOT71/Hypertune). The setup and its SHA-256 appear on the release page for v8.6.73.
