@@ -2,6 +2,35 @@
 
 All notable changes to Hypertune are documented here, newest first. This is the public history: it describes what changed for the user, not how it is implemented. Detailed engineering notes stay with the source.
 
+## 8.9.0 - 2026-12-26
+### Five themes and a new start page
+### The installer brings the companion programs
+### Measure what steals your frames
+### Your profile keeps every change you make
+### One auto profile, built for your PC
+
+## 8.7.0 - 2026-12-09
+### One app for Fortnite, Valorant and Roblox
+### The tuning page explains itself
+
+## 8.6.77 - 2026-12-04
+### A profile states the whole state
+### One place decides each setting
+### Ways back report what they really did
+### The power card reads the wake state of the machine
+### Steps this machine cannot take stay out of the profile
+
+## 8.6.76 - 2026-12-03
+### Power and USB now live in the wish profile
+### One-Time Safe Mode
+### Three Fortnite graphics modes
+
+## 8.6.75 - 2026-12-01
+### One save writes the whole wish profile
+### A choice you made yourself outlives the next sync
+### The graphics profile status sits where the profile is picked
+### Cards and windows stay in step
+
 ## 8.6.74 - 2026-11-23
 ### The dashboard shows one state per game
 ### Tuning steps explain themselves
