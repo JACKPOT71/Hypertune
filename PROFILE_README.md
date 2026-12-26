@@ -32,11 +32,11 @@ One application, every latency layer: CPU delivery, PCIe bus configuration, GPU 
 
 - **Measured, not felt.** If a change can't be verified with a read-back or a latency counter, it doesn't ship.
 - **Reversible by default.** Snapshots before every write, one-click restore, honest failure reporting.
-- **Small tool, deep impact.** No telemetry, no accounts, no phone-home.
+- **Small tool, deep impact.** No telemetry, no accounts.
 
 ---
 
 #### 📫 Find me
 
-- Discord community: [discord.gg/xtgBxkpc2x](https://discord.gg/xtgBxkpc2x)
+- Discord community: [discord.gg/M92HV4zfag](https://discord.gg/M92HV4zfag)
 - Germany 🇩🇪
