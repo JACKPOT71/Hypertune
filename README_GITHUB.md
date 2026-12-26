@@ -363,7 +363,7 @@ A read-only view shows what is actually active after every reboot: USB state, U0
 - **Your install stays yours.** Profiles, the active power plan and an activated licence stay in place.
 - **This build is unsigned, and it says so.** Windows will show "Unknown publisher" on first run; that is expected for this release. The release page names the SHA-256 and ships `SMARTSCREEN.md` with the two clicks it takes.
 - **SHA-256 of `Hypertune_Setup_8.6.65-unsigned.exe`:** `fa5f07a9256c7140bd885aa5b32e13ddbc67a8d3360fe973ef0b4b92e65cf78d`. The `.sha256` file next to the setup carries the same value.
-- **Download:** [Hypertune on GitHub](https://github.com/JACKPOT71/Hypertune) · [Direct setup](https://github.com/JACKPOT71/Hypertune/releases/download/v8.6.63/Hypertune_Setup_8.6.65-unsigned.exe).
+- **Download:** [Hypertune on GitHub](https://github.com/JACKPOT71/Hypertune) · [Direct setup](https://github.com/JACKPOT71/Hypertune/releases/download/v8.6.63/Hypertune_Setup_8.6.63-unsigned.exe).
 
 ## Older releases
 
