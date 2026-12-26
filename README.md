@@ -20,7 +20,7 @@
 [**Report a bug**](https://github.com/JACKPOT71/Hypertune/issues/new) ·
 [**Changelog**](CHANGELOG.md)
 
-`v8.6.74` · Windows 10 / 11 · x64 · Installer & Auto-Update
+`v8.9.0` · Windows 10 / 11 · x64 · Installer & Auto-Update
 
 </div>
 
@@ -47,20 +47,34 @@ Nothing here is a "tweak list". It is an engine: scan → decide → apply → v
 | Reads every change back from the hardware and reports what really happened: applied, already optimal, refused or not applied. | No patching, unpacking or rebuilding of game files. |
 | Takes a snapshot before every write. One click restores the previous state. | No simulated input, macros or gameplay automation. |
 | Re-applies volatile settings at boot; process changes are journaled, and a crash guard releases anything left suspended. | No anti-cheat evasion — the tool configures your own machine, not the game. |
-| Measures latency, jitter and DPC/ISR; profiles are portable files you can export, share and import. | No telemetry, no account, no phone-home. The only request is the daily version check. |
+| Measures latency, jitter and DPC/ISR; profiles are portable files you can export, share and import. | No telemetry, no account. Hypertune only reads signed files from this repository and downloads what you ask for. |
 
-![Hypertune v8.6.74 overview](screenshots/01_overview_v874.png)
+![Hypertune v8.9.0 start page](screenshots/01_theme_platinum_v890.png)
 
-*The v8.6.74 overview on the tuning machine: choose game and wish profile, then arm or launch — one state per game.*
+*The v8.9.0 start page in the default theme Platin: choose the game, apply the profile, launch.*
 
 The detailed boundaries are in [What Hypertune will never do](#what-hypertune-will-never-do).
 
 ---
 
+## Five themes, one click
+
+| | |
+|---|---|
+| ![Neonnacht](screenshots/02_theme_neon_night_v890.png)<br>*Neonnacht* | ![Farbglas](screenshots/03_theme_coloured_glass_v890.png)<br>*Farbglas* |
+| ![Goldglas](screenshots/04_theme_gold_glass_v890.png)<br>*Goldglas* | ![Abendrot](screenshots/05_theme_sunset_v890.png)<br>*Abendrot* |
+
+The Theme button at the bottom left switches the whole look at once, and your choice is kept. All pages are in the [screenshot gallery](SCREENSHOTS.md).
+
+---
+
 ## Highlights
 
-### One-switch gaming readiness
-A single rocker applies the full chain: boot-level hardware configuration, per-core CPU delivery steering, network stack hardening and GPU clock management. Close the app, start the game. The boot task keeps the hardware layer alive across reboots.
+### One auto profile, built for your PC
+Hypertune reads your hardware on the first start and offers one auto profile with every tweak that fits it. Steps for another processor, graphics card or network adapter are left out. Choices that need your own decision, such as a fixed GPU clock, stay off until you switch them on.
+
+### One-click gaming readiness
+**Apply** sets the whole profile: hardware configuration, CPU delivery steering, network stack and graphics settings. If you want it at every start, **System → Autostart → Create/update startup chain** applies the active profile again at each Windows sign-in.
 
 ### Hardware layer (Premium)
 - Direct PCIe device configuration (link power management, request sizing, interrupt delivery) with per-device read-back verification and conservative guards on root ports
@@ -88,6 +102,8 @@ A single rocker applies the full chain: boot-level hardware configuration, per-c
 - **Driver diagnostics**: a built-in doctor that checks every known blocker for kernel-level access and names the exact fix per item.
 
 ### Measurement
+- **Preemptor:** shows which Windows or background threads take the core from your game. The measurement only reads, and needs no driver
+- Before/after comparison in the game: average FPS, 1% low, 0.1% low, frame times and stutters
 - End-to-end latency measurement with jitter analysis and a live sparkline history
 - DPC/ISR latency reporting via Windows Performance Toolkit integration
 - TSC/timer verification: shows whether your system actually uses the invariant hardware counter — with measured QPC call costs as proof
@@ -118,28 +134,31 @@ A single rocker applies the full chain: boot-level hardware configuration, per-c
 </details>
 
 1. Download `Hypertune_Setup_<version>-unsigned.exe` from [Releases](https://github.com/JACKPOT71/Hypertune/releases).
-2. Run it. The installer handles running instances, service state and the antivirus exclusion.
-3. Start Hypertune. The daily update check keeps you current automatically; updates install with one click from inside the app.
-4. For the complete first-run path - RTSS, Wireshark/Npcap, NetBench, frame cap and RXHP - read the two-page [manual](Manuals/Hypertune_Manual_Full_Potential_EN.pdf). It ships inside the installation folder in all seven tool languages.
+2. Run it. The installer handles running instances, service state and the antivirus exclusion, and offers the companion programs (Npcap, Wireshark, RTSS and others) as a list you can tick.
+3. Start Hypertune. The setup assistant offers the auto profile for your PC. New versions: **Help → Check for updates**, then install from inside the app.
+4. For the complete first-run path - RTSS, Wireshark/Npcap, NetBench, frame cap and RXHP - read the two-page manual. It ships in the `Manuals` folder of the installation, in all seven tool languages.
 
 Your settings, snapshots and profiles live in `%LOCALAPPDATA%` and survive updates **and** uninstallation.
 
 ### Antivirus notice
 
-Hypertune uses an open-source kernel driver (WinRing0 family) for protected hardware register access. Because the same capability is used by malware, antivirus engines flag it generically. It is not — and here is why: the driver is a **public, open-source component** ([WinRing0 on GitHub](https://github.com/GermanAizek/WinRing0)) that monitoring tools like Open Hardware Monitor have used for years. Hypertune uses it solely to read and write your own hardware's configuration registers. For details on why pattern-based AV engines flag it anyway, use the one-click exclusion button in the app (**Maintenance → Allow in Windows Defender**).
+Hypertune uses an open-source kernel driver (WinRing0 family) for protected hardware register access. Because the same capability is used by malware, antivirus engines flag it generically. It is not — and here is why: the driver is a **public, open-source component** ([WinRing0 on GitHub](https://github.com/GermanAizek/WinRing0)) that monitoring tools like Open Hardware Monitor have used for years. Hypertune uses it solely to read and write your own hardware's configuration registers. For details on why pattern-based AV engines flag it anyway, use the one-click exclusion button in the app (**System → Drivers → Defender exclusion**).
 
 ---
 
 ## FAQ
 
 **Will this trigger anti-cheat systems?**
-The tool uses documented operating system and driver interfaces wherever they exist. There is no injection, no hooking, no memory manipulation of other processes. The optional live frame limiter hands its value to RivaTuner Statistics Server, which you install and run yourself. Kernel access is used to read and write your own hardware's configuration registers. Close the tool before gaming if you prefer a minimal process footprint.
+The tool uses documented operating system and driver interfaces wherever they exist. There is no injection, no hooking, no memory manipulation of other processes. That is not a guarantee: anti-cheat vendors set their own rules and can change them at any time. The optional live frame limiter hands its value to RivaTuner Statistics Server, which you install and run yourself. Kernel access is used to read and write your own hardware's configuration registers. Close the tool before gaming if you prefer a minimal process footprint.
 
 **Does it collect anything?**
-No telemetry, no accounts, no phone-home. The only network request is the daily version check against this repository.
+No telemetry and no accounts. Hypertune reads two signed files from this repository: the version information and a list of blocked licences. Companion programs are only downloaded when you tick them, and network measurements only run when you start them.
+
+**Is it free to try?**
+Yes, for 5 days. After that you continue with a licence, which you get on [Discord](https://discord.gg/M92HV4zfag). Reading values and undoing changes stay free.
 
 **What if something feels wrong?**
-Every write is preceded by a snapshot; the Security Center lists them all. Restore takes one click. The driver diagnostics and the exported support bundle make remote debugging trivial.
+Every write is preceded by a snapshot. **System → Security** takes back everything since the start, **System → Undo** lists every run, and **Reset** at the top right returns the PC to the state before Hypertune. The driver diagnostics and the exported support bundle make remote debugging trivial.
 
 **Does it work on my hardware?**
 The engine is vendor-aware: Intel and AMD paths are separate, root-port guards protect mismatched boards, unsupported features report "unsupported" instead of guessing. The *Prerequisites* chapter in the Help Manual documents exactly what each feature needs.
@@ -157,7 +176,7 @@ This project has hard boundaries. No exception, no "experimental" flag, no futur
 - **No simulated input.** No macros, no automation, nothing a game could read as bot behavior.
 - **No anti-cheat evasion.** Nothing here is designed to hide from detection — because there is nothing to detect.
 
-Why this matters: Hypertune configures **your own hardware and operating system** — the state your machine is in *before* a game starts, not what happens *inside* a game while it runs. Configuration is not manipulation. That distinction is why the answer to "will I get banned?" is the same today as it will be in every future release: the tool does nothing anti-cheat systems look for, and we intend to keep it exactly that way.
+Why this matters: Hypertune configures **your own hardware and operating system** — the state your machine is in *before* a game starts, not what happens *inside* a game while it runs. Configuration is not manipulation. That distinction is what this project is built on, and we intend to keep it exactly that way. It is still not a promise on behalf of the anti-cheat vendors: they decide what they accept.
 
 ---
 
@@ -165,9 +184,11 @@ Why this matters: Hypertune configures **your own hardware and operating system*
 
 | Path | Purpose |
 |---|---|
-| `latest.json` | Update manifest consumed by the in-app update check |
+| `latest.json` | Signed version information for the in-app update check |
+| `revoked.json` | Signed list of blocked licences, without names |
+| [SCREENSHOTS.md](SCREENSHOTS.md) | Gallery of the current version |
 | [Releases](https://github.com/JACKPOT71/Hypertune/releases) | Setup binaries per version, checksum listed in each release |
-| [CHANGELOG.md](CHANGELOG.md) | Full release history, including Release Notes v8.6.74 |
+| [CHANGELOG.md](CHANGELOG.md) | Full release history, including Release Notes v8.9.0 |
 
 ---
 
