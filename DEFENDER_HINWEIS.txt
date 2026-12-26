@@ -12,7 +12,7 @@ Facts:
   been shipping in well-known hardware monitoring tools for years.
 * Hypertune uses it solely to read and write hardware registers. It installs no services that send data, no
   autostart entries beyond the documented boot task, and downloads
-  nothing from the internet.
+  companion programs only when you tick them in the setup.
 * Every write is read back and verified afterwards (visible in the
   startup log).
 
@@ -23,8 +23,8 @@ What Defender can do:
 
 The fix (one click):
 1. Install Hypertune.
-2. Start the app -> "Maintenance" page -> button "Allow in Windows
-   Defender".
+2. Start the app -> System -> Drivers -> switch on "Exclude program
+   folder" on the "Defender exclusion" card.
    (The v8.6.8+ installer already attempts this exclusion automatically
    during installation.)
 3. Alternatively, manually: Windows Security -> Virus & threat
@@ -39,4 +39,4 @@ Good to know:
 * Skeptics can audit the driver source code here:
   https://github.com/GermanAizek/WinRing0
 
-As of: v8.6.8 (2026-09-18)
+As of: v8.9.0 (2026-12-26)
